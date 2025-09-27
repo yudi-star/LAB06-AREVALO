@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media - Publicaciones</title>
+  <!-- Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <!-- Iconos de Google -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    body {
+        background-color: #f4f4f4; /* Un fondo gris claro */
+    }
+    .card-action {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Navegación -->
+  <nav>
+    <div class="nav-wrapper teal darken-2">
+      <a href="/posts" class="brand-logo center">🚀 Social Media</a>
+      <ul id="nav-mobile" class="left hide-on-med-and-down">
+        <li><a href="/">Inicio</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top: 30px;">
+    <h4 class="center-align grey-text text-darken-2">Publicaciones Recientes</h4>
+    
+   
+    <div class="fixed-action-btn">
+      <a href="/posts/new" class="btn-floating btn-large green tooltipped" data-position="left" data-tooltip="Crear Nuevo Post">
+        <i class="large material-icons">add</i>
+      </a>
+    </div>
+
+    <div class="row">
+      <% if(posts && posts.length > 0) { %>
+        <% posts.forEach(function(post) { %>
+          <div class="col s12 m6 l4">
+            <div class="card hoverable z-depth-1">
+              <div class="card-image">
+                <img src="<%= post.imageUrl || 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1974&auto=format&fit=crop' %>" alt="Imagen del post" style="height: 200px; object-fit: cover;">
+                <span class="card-title" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.7);"><%= post.title %></span>
+              </div>
+              <div class="card-content">
+                <p><%= post.content %></p>
+                <div style="margin-top: 15px;">
+                  <% if (post.hashtags && post.hashtags.length > 0) { %>
+                    <% post.hashtags.forEach(function(tag) { %>
+                      <% if (tag) { %>
+                        <div class="chip teal lighten-2 white-text"><%= tag %></div>
+                      <% } %>
+                    <% }); %>
+                  <% } %>
+                </div>
+              </div>
+              <div class="card-action">
+                <div>
+                  <a href="/posts/edit/<%= post._id %>" class="btn-floating btn-small waves-effect waves-light blue"><i class="material-icons">edit</i></a>
+                  <form action="/posts/delete/<%= post._id %>" method="POST" style="display: inline; margin-left: 8px;">
+                      <button type="submit" class="btn-floating btn-small waves-effect waves-light red"><i class="material-icons">delete</i></button>
+                  </form>
+                </div>
+                <span class="grey-text"><strong>Autor:</strong> <%= post.user ? post.user.name : 'N/A' %></span>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <div class="col s12 center-align">
+            <h5 class="grey-text">No hay posts para mostrar.</h5>
+            <p>¡Sé el primero en crear uno!</p>
+            <a href="/posts/new" class="btn waves-effect waves-light green">Crear Post</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+   
+    document.addEventListener('DOMContentLoaded', function() {
+        var elems = document.querySelectorAll('.tooltipped');
+        M.Tooltip.init(elems);
+    });
+  </script>
+</body>
+</html>
